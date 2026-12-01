@@ -31,7 +31,6 @@ class AgenceConsoleDecoratorTest {
     private IRapport rapport;
 
     private AgenceConsoleDecorator decorator;
-
     private Agence agence;
 
     @BeforeEach
@@ -43,7 +42,8 @@ class AgenceConsoleDecoratorTest {
     @Test
     void simulerShouldGenerateConsoleRapport() {
         String simulation = "Id :1, Nom : Ariana, Tel : 71585874\nTotal : 300.0\n";
-        when(agenceService.simuler(agence, 3, VehiculeOffre.STANDARD)).thenReturn(simulation);
+        when(agenceService.simuler(agence, 3, VehiculeOffre.STANDARD))
+                .thenReturn(simulation);
         when(rapportFactory.getRapport("CONSOLE")).thenReturn(rapport);
         when(rapport.generer(simulation)).thenReturn("Total : 300.0");
 
