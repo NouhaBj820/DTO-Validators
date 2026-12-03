@@ -13,7 +13,7 @@ public interface VehiculeMapper {
     @Mapping(source = "agence.idAgence", target = "agenceId")
     VehiculeDTO toDto(Vehicule vehicule);
 
-    @Mapping(source = "agenceId", target = "agence.idAgence")
+    @Mapping(target = "agence", ignore = true)
     @Mapping(target = "reservations", ignore = true)
     @Mapping(target = "maintenances", ignore = true)
     @Mapping(target = "equipements", ignore = true)

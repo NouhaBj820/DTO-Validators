@@ -12,8 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.service.IEmployeService;
+import tn.esprit.autoloc.web.dto.EmployeDTO;
+import tn.esprit.autoloc.web.mapper.EmployeMapper;
 
 import java.util.List;
 
@@ -26,26 +27,29 @@ public class EmployeController {
     private static final String ID_PATH = "/{id}";
 
     private final IEmployeService employeService;
+    private final EmployeMapper employeMapper;
 
     @GetMapping
-    public List<Employe> findAll() {
-        return employeService.findAll();
+    public List<EmployeDTO> findAll() {
+        return employeMapper.toDtoList(employeService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Employe findById(@PathVariable Long id) {
-        return employeService.findById(id);
+    public EmployeDTO findById(@PathVariable Long id) {
+        return employeMapper.toDto(employeService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody Employe employe) {
-        return employeService.create(employe);
+    public EmployeDTO create(@RequestBody EmployeDTO dto) {
+        return employeMapper.toDto(
+                employeService.create(employeMapper.toEntity(dto)));
     }
 
     @PutMapping(ID_PATH)
-    public Employe update(@PathVariable Long id, @RequestBody Employe employe) {
-        return employeService.update(id, employe);
+    public EmployeDTO update(@PathVariable Long id, @RequestBody EmployeDTO dto) {
+        return employeMapper.toDto(
+                employeService.update(id, employeMapper.toEntity(dto)));
     }
 
     @DeleteMapping(ID_PATH)

@@ -12,8 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.service.IEquipementService;
+import tn.esprit.autoloc.web.dto.EquipementDTO;
+import tn.esprit.autoloc.web.mapper.EquipementMapper;
 
 import java.util.List;
 
@@ -26,26 +27,29 @@ public class EquipementController {
     private static final String ID_PATH = "/{id}";
 
     private final IEquipementService equipementService;
+    private final EquipementMapper equipementMapper;
 
     @GetMapping
-    public List<Equipement> findAll() {
-        return equipementService.findAll();
+    public List<EquipementDTO> findAll() {
+        return equipementMapper.toDtoList(equipementService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Equipement findById(@PathVariable Long id) {
-        return equipementService.findById(id);
+    public EquipementDTO findById(@PathVariable Long id) {
+        return equipementMapper.toDto(equipementService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody Equipement equipement) {
-        return equipementService.create(equipement);
+    public EquipementDTO create(@RequestBody EquipementDTO dto) {
+        return equipementMapper.toDto(
+                equipementService.create(equipementMapper.toEntity(dto)));
     }
 
     @PutMapping(ID_PATH)
-    public Equipement update(@PathVariable Long id, @RequestBody Equipement equipement) {
-        return equipementService.update(id, equipement);
+    public EquipementDTO update(@PathVariable Long id, @RequestBody EquipementDTO dto) {
+        return equipementMapper.toDto(
+                equipementService.update(id, equipementMapper.toEntity(dto)));
     }
 
     @DeleteMapping(ID_PATH)

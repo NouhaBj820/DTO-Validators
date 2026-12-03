@@ -3,7 +3,6 @@ package tn.esprit.autoloc;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -29,7 +28,6 @@ class AgenceTests {
     private final IAgenceRepository fullAgenceRepository;
     private final IAgenceService agenceService;
 
-    @Autowired
     AgenceTests(AgenceRepositoryMock basicAgenceRepository,
                 IAgenceRepository fullAgenceRepository,
                 IAgenceService agenceService) {

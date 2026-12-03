@@ -12,8 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.web.dto.ReservationDTO;
+import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
 import java.util.List;
 
@@ -26,26 +27,29 @@ public class ReservationController {
     private static final String ID_PATH = "/{id}";
 
     private final IReservationService reservationService;
+    private final ReservationMapper reservationMapper;
 
     @GetMapping
-    public List<Reservation> findAll() {
-        return reservationService.findAll();
+    public List<ReservationDTO> findAll() {
+        return reservationMapper.toDtoList(reservationService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Reservation findById(@PathVariable Long id) {
-        return reservationService.findById(id);
+    public ReservationDTO findById(@PathVariable Long id) {
+        return reservationMapper.toDto(reservationService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reservation create(@RequestBody Reservation reservation) {
-        return reservationService.create(reservation);
+    public ReservationDTO create(@RequestBody ReservationDTO dto) {
+        return reservationMapper.toDto(
+                reservationService.create(reservationMapper.toEntity(dto)));
     }
 
     @PutMapping(ID_PATH)
-    public Reservation update(@PathVariable Long id, @RequestBody Reservation reservation) {
-        return reservationService.update(id, reservation);
+    public ReservationDTO update(@PathVariable Long id, @RequestBody ReservationDTO dto) {
+        return reservationMapper.toDto(
+                reservationService.update(id, reservationMapper.toEntity(dto)));
     }
 
     @DeleteMapping(ID_PATH)

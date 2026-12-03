@@ -1,19 +1,13 @@
 package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import tn.esprit.autoloc.domain.Client;
+import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.web.dto.ClientDTO;
+import tn.esprit.autoloc.web.mapper.ClientMapper;
 
 import java.util.List;
 
@@ -26,26 +20,29 @@ public class ClientController {
     private static final String ID_PATH = "/{id}";
 
     private final IClientService clientService;
+    private final ClientMapper clientMapper;
 
     @GetMapping
-    public List<Client> findAll() {
-        return clientService.findAll();
+    public List<ClientDTO> findAll() {
+        return clientMapper.toDtoList(clientService.findAll());
     }
 
     @GetMapping(ID_PATH)
-    public Client findById(@PathVariable Long id) {
-        return clientService.findById(id);
+    public ClientDTO findById(@PathVariable Long id) {
+        return clientMapper.toDto(clientService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client create(@RequestBody Client client) {
-        return clientService.create(client);
+    public ClientDTO create(@Valid @RequestBody ClientDTO dto) {
+        return clientMapper.toDto(
+                clientService.create(clientMapper.toEntity(dto)));
     }
 
     @PutMapping(ID_PATH)
-    public Client update(@PathVariable Long id, @RequestBody Client client) {
-        return clientService.update(id, client);
+    public ClientDTO update(@PathVariable Long id, @Valid @RequestBody ClientDTO dto) {
+        return clientMapper.toDto(
+                clientService.update(id, clientMapper.toEntity(dto)));
     }
 
     @DeleteMapping(ID_PATH)
